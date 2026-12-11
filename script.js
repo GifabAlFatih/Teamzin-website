@@ -24,7 +24,7 @@ function showToast(message) {
 
 document.querySelectorAll("[data-copy]").forEach((button) => {
   button.addEventListener("click", async () => {
-    const worldName = "ZINWM4";
+    const worldName = "ZINWM6";
     try {
       await navigator.clipboard.writeText(worldName);
       showToast(`World "${worldName}" berhasil disalin.`);
