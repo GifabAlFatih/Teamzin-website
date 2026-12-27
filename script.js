@@ -72,4 +72,26 @@ if (slider) {
       showSlide(i);
     });
   });
+// TOUCH SWIPE SUPPORT
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+slider.addEventListener("touchstart", (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+slider.addEventListener("touchend", (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+
+  const swipeDistance = touchStartX - touchEndX;
+
+  if (Math.abs(swipeDistance) > 50) {
+    if (swipeDistance > 0) {
+      showSlide(currentSlide + 1);
+    } else {
+      showSlide(currentSlide - 1);
+    }
+  }
+}, { passive: true });
 }
