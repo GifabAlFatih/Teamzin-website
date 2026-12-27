@@ -179,3 +179,11 @@ h1 span, h2 span { color: var(--purple-light); }
   border-radius: 10px;
   background: #bd91ed;
 }
+.event-slider {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.event-slide img {
+  pointer-events: none;
+}
