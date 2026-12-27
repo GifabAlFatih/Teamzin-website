@@ -35,3 +35,41 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+// EVENT IMAGE SLIDER
+
+const slider = document.getElementById("eventSlider");
+
+if (slider) {
+  const track = slider.querySelector(".event-slider-track");
+  const slides = slider.querySelectorAll(".event-slide");
+  const dots = slider.querySelectorAll(".slider-dot");
+  const prevBtn = slider.querySelector(".prev");
+  const nextBtn = slider.querySelector(".next");
+
+  let currentSlide = 0;
+
+  function showSlide(index) {
+    currentSlide = (index + slides.length) % slides.length;
+
+    track.style.transform =
+      `translateX(-${currentSlide * 100}%)`;
+
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentSlide);
+    });
+  }
+
+  prevBtn.addEventListener("click", () => {
+    showSlide(currentSlide - 1);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    showSlide(currentSlide + 1);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      showSlide(i);
+    });
+  });
+}
